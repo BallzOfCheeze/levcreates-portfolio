@@ -424,7 +424,7 @@ export function BPageHome({ setPage }) {
         <div className="b-cover-text" style={{ padding: '56px 48px 40px', borderRight: `1px solid ${B_COL.ink}`, position: 'relative' }}>
           <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12, letterSpacing: '0.18em' }}>
             <span style={{ width: 22, height: 1, background: B_COL.gold }} />
-            A WORKING ARCHIVE — MMXXVI
+            A WORKING ARCHIVE · MMXXVI
           </div>
 
           <h1 className="b-wordmark" style={{ ...bStyles.display, fontSize: single ? 110 : 168, lineHeight: 0.86, margin: 0, color: B_COL.ink, letterSpacing: '-0.04em' }}>

@@ -68,7 +68,7 @@ function BSlider({ images, accent, ratio = '3/2' }) {
     <div>
       <div {...bSwipe(go)} style={{ position: 'relative', width: '100%', aspectRatio: ratio, overflow: 'hidden', background: '#000', border: `1px solid ${B_COL.ink}` }}>
         {images.map((src, k) =>
-        <img key={k} src={src} alt={`Take My Hand — ${k + 1}`}
+        <img key={k} src={src} alt={`Take My Hand, photo ${k + 1}`}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: k === i ? 1 : 0, transition: 'opacity 0.5s ease' }} />
         )}
         {/* counter */}
@@ -110,7 +110,7 @@ function BPageAbroad() {
     </div>;
 
   const sideBlock = (item, ac, photoLeft) => {
-    const photo = <BPhoto src={item.image || null} ratio="4/3" accent={s.accent} label={`DROP — ${item.title.toUpperCase()}`} />;
+    const photo = <BPhoto src={item.image || null} ratio="4/3" accent={s.accent} label={`DROP · ${item.title.toUpperCase()}`} />;
     const text =
     <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ ...bStyles.mono, fontSize: 9, color: ac, marginBottom: 10, letterSpacing: '0.12em' }}>{item.kind} · {item.year}</div>
@@ -157,7 +157,7 @@ function BPageAbroad() {
         <div className="b-trio" style={{ display: 'grid', gridTemplateColumns: '250px 1fr 250px', gap: 28, alignItems: 'start' }}>
           {/* LEFT — photo */}
           <a href="/assets/abroad-aragon-river.jpg" target="_blank" rel="noreferrer" style={{ position: 'relative', display: 'block', aspectRatio: '9/16', overflow: 'hidden', border: `1px solid ${B_COL.ink}`, lineHeight: 0 }}>
-            <img src="/assets/abroad-aragon-river.jpg" alt="Across the border — Aragon" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src="/assets/abroad-aragon-river.jpg" alt="Across the border, Aragon" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             <div style={{ position: 'absolute', top: 10, left: 10, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: 'rgba(26,17,16,0.72)', padding: '4px 8px', lineHeight: 1.4, whiteSpace: 'nowrap', letterSpacing: '0.14em' }}>ACROSS THE BORDER</div>
           </a>
           {/* CENTER — text */}
@@ -194,7 +194,7 @@ function BPageAbroad() {
               From the ages of 10 to 17, my mom and I were part of a volunteer project in the south of Sri Lanka called <em>Take My Hand</em>. We built and ran schools in the tea plantations for children who couldn't afford an education.
             </p>
             <p style={{ fontSize: 14, lineHeight: 1.66, color: B_COL.ink, opacity: 0.86, marginTop: 12, textWrap: 'pretty' }}>
-              We taught them basic language, maths, sports and social skills — year after year, the same faces growing up alongside me.
+              We taught them basic language, maths, sports and social skills, year after year, with the same faces growing up alongside me.
             </p>
             <div style={{ display: 'flex', gap: 0, marginTop: 22, borderTop: `1px solid ${B_COL.rule}` }}>
               {[['SINCE', 'Age 10'], ['WHERE', 'South Sri Lanka'], ['WITH', 'My mom']].map(([k, v], idx) =>
@@ -299,7 +299,7 @@ function BFilmPlayer({ id, title, kind, year, accent, big, noCaption, fillHeight
               <div style={{ width: 0, height: 0, borderTop: `${big ? 14 : 11}px solid transparent`, borderBottom: `${big ? 14 : 11}px solid transparent`, borderLeft: `${big ? 22 : 16}px solid ${B_COL.cream}`, marginLeft: 5 }} />
             </div>
             <div style={{ ...bStyles.mono, fontSize: 10, letterSpacing: '0.14em' }}>WATCH ON YOUTUBE ↗</div>
-            <div style={{ ...bStyles.mono, fontSize: 8, opacity: 0.6, maxWidth: '70%', textAlign: 'center', lineHeight: 1.5 }}>This video can't be embedded — opens in a new tab.</div>
+            <div style={{ ...bStyles.mono, fontSize: 8, opacity: 0.6, maxWidth: '70%', textAlign: 'center', lineHeight: 1.5 }}>This video can't be embedded, so it opens in a new tab.</div>
           </a>
         ) : (
           <>
@@ -572,7 +572,7 @@ function BPageMusic() {
             )}
           </div>
           <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, marginTop: 'auto', paddingTop: 18, lineHeight: 1.7 }}>
-            OLDER RELEASES LIVE ON SPOTIFY —<br />THIS PAGE KEEPS THE LATEST UP TOP.
+            OLDER RELEASES LIVE ON SPOTIFY.<br />THIS PAGE KEEPS THE LATEST UP TOP.
           </div>
         </div>
       </div>
@@ -1023,7 +1023,7 @@ function BPageFreelance() {
       {/* \u2500\u2500\u2500 02 \u00b7 FESTIVAL & CONCERT VLOGS \u2500\u2500\u2500 */}
       <div style={{ marginBottom: 44 }}>
         {groupHead('01', 'On the floor', 'FESTIVAL & CONCERT VLOGS \u00b7 TIKTOK', ac)}
-        <p style={{ fontSize: 13.5, lineHeight: 1.6, color: B_COL.mute, margin: '0 0 18px', maxWidth: 520 }}>The reviews have a second life on TikTok — quick vlogs and impressions filmed at the festivals and concerts I cover.</p>
+        <p style={{ fontSize: 13.5, lineHeight: 1.6, color: B_COL.mute, margin: '0 0 18px', maxWidth: 520 }}>The reviews have a second life on TikTok: quick vlogs and impressions filmed at the festivals and concerts I cover.</p>
         <div className="b-rail" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
           {fp.tiktoks.map((t) => <BTikTok key={t.id} id={t.id} label={t.label} accent={ac} />)}
         </div>
@@ -1098,14 +1098,14 @@ function BPageAbout() {
           {/* CV — under the bio, full left-column width */}
           <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, margin: '36px 0 8px' }}>CURRICULUM VITAE</div>
           <BCvThumb src="/assets/levi-cv.pdf" accent="teal" />
-          <a href="/assets/levi-cv.pdf" download="Levi Vandenheede — CV.pdf"
+          <a href="/assets/levi-cv.pdf" download="Levi Vandenheede CV.pdf"
             style={{ marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: B_COL.burgundy, color: B_COL.cream, padding: '15px 22px', textDecoration: 'none' }}
             onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.ink; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = B_COL.burgundy; }}>
             <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 22 }}>Download my CV</span>
             <span style={{ ...bStyles.mono, fontSize: 10, color: B_COL.gold, display: 'inline-flex', alignItems: 'center', gap: 8 }}>PDF · EN <span style={{ fontSize: 15 }}>↓</span></span>
           </a>
-          <a href="/assets/levi-cv-nl.pdf" download="Levi Vandenheede — cv (NL).pdf"
+          <a href="/assets/levi-cv-nl.pdf" download="Levi Vandenheede CV (NL).pdf"
             style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: 'transparent', color: B_COL.burgundy, border: `1px solid ${B_COL.burgundy}`, padding: '14px 21px', textDecoration: 'none' }}
             onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.burgundy; e.currentTarget.style.color = B_COL.cream; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = B_COL.burgundy; }}>
@@ -1126,7 +1126,7 @@ function BPageAbout() {
           <div style={{ marginTop: 40, paddingTop: 32, borderTop: `1px solid ${B_COL.ink}` }}>
             <h3 style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 40, lineHeight: 1, margin: 0 }}>Contact</h3>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: '14px 0 22px', maxWidth: 460, textWrap: 'pretty' }}>
-              For commissions, collaborations, interviews, or to drop something in the postbox — write any time.
+              For commissions, collaborations, interviews, or to drop something in the postbox, write any time.
             </p>
             <div style={{ padding: '24px 26px 26px', border: `1px solid ${B_COL.ink}`, background: B_COL.paper }}>
               <div style={{ ...bStyles.mono, fontSize: 10, color: B_COL.burgundy, marginBottom: 10 }}>WRITE TO</div>
@@ -1156,7 +1156,7 @@ function BPageAbout() {
           <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.teal, marginBottom: 10, letterSpacing: '0.14em' }}>BEHIND THE SCENES · FILM · 2025</div>
           <div style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 44, lineHeight: 1.02 }}>On set</div>
           <p style={{ fontSize: 14.5, lineHeight: 1.66, color: B_COL.ink, opacity: 0.86, marginTop: 14, maxWidth: 480, textWrap: 'pretty' }}>
-            A short vertical cut from a recent shoot — directing, framing, and the usual controlled chaos. It's where most of the work on this site actually gets made: a small crew, a long day, and the same itch to find the best way to tell the story.
+            A short vertical cut from a recent shoot: directing, framing, and the usual controlled chaos. It's where most of the work on this site actually gets made: a small crew, a long day, and the same itch to find the best way to tell the story.
           </p>
         </div>
       </div>
