@@ -245,10 +245,15 @@ function BFilmPlayer({ id, title, kind, year, accent, big, noCaption, fillHeight
   React.useEffect(() => {
     if (!active || !id) return;
     let destroyed = false;
+    const host = hostRef.current;
     setError(false);
     loadYTApi().then((YT) => {
       if (destroyed || !hostRef.current) return;
-      playerRef.current = new YT.Player(hostRef.current, {
+      // YT.Player replaces the element it gets with its iframe. Hand it a child
+      // React doesn't know about, so React's own node stays in the tree.
+      const mount = document.createElement('div');
+      hostRef.current.replaceChildren(mount);
+      playerRef.current = new YT.Player(mount, {
         videoId: id,
         playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
         events: {
@@ -261,7 +266,12 @@ function BFilmPlayer({ id, title, kind, year, accent, big, noCaption, fillHeight
         },
       });
     });
-    return () => { destroyed = true; try { playerRef.current && playerRef.current.destroy(); } catch (_) {} playerRef.current = null; };
+    return () => {
+      destroyed = true;
+      try { playerRef.current && playerRef.current.destroy(); } catch (_) {}
+      playerRef.current = null;
+      if (host) host.replaceChildren();
+    };
   }, [active, id]);
 
   return (
