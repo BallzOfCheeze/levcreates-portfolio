@@ -6,14 +6,14 @@
 export const LEV_DATA = {
   name: 'Levi Vandenheede',
   handle: 'Levcreates',
-  tagline: 'Stories in every medium — journalism, film, sound & music',
+  tagline: 'Stories in every medium — television, journalism, film, sound & music',
   email: 'Levivandenheede@icloud.com',
   location: 'Belgium · available worldwide',
 
   // Front-page intro — warm, first-person.
   intro: {
     lead: "Hi, I'm Levi.",
-    body: "I've poked my way through just about every corner of media and entertainment — journalism, communications, content marketing, radio, Immersive experience, Themeparks, film, fiction and non-fiction, even a Japanese/American game show project. If there's a way to tell a story, I've probably tried it. Somewhere along the line I realised the one story I hadn't told yet was my own, so I started making music too.",
+    body: "I've poked my way through just about every corner of media and entertainment — journalism, communications, content marketing, radio, Immersive experience, Themeparks, film, fiction and non-fiction, even a Japanese/American game show project. If there's a way to tell a story, I've probably tried it. Somewhere along the line I realised the one story I hadn't told yet was my own, so I started making music too. And television is where it all comes together: after a season at Woestijnvis, on De Ideale Wereld and De Slimste Mens ter Wereld, I know that's the room I want to be in.",
     body2: "Levcreates is a small window into all of that: the school projects, the work I made while studying abroad and stretching my horizons, my own branding experiments, and the freelance jobs in between. Some of it's polished, some of it's a beautiful mess. All of it's mine — have a look around.",
   },
 
@@ -40,26 +40,29 @@ export const LEV_DATA = {
     { id: 'music',      num: '01', nav: 'Music',         full: 'LevMusic',                     accent: 'gold',
       kicker: 'MUSIC · LEV.WAV · STUDIO',
       blurb: 'Music made and released as Lev. — bedroom-pop with a noir edge. Singles, an EP, and more in the studio.' },
-    { id: 'journalism', num: '02', nav: 'Journalism',    full: 'LevJournalism',                accent: 'teal',
+    { id: 'tv',         num: '02', nav: 'Television',    full: 'LevTelevision',                accent: 'burgundy',
+      kicker: 'TELEVISION · WOESTIJNVIS · STUDIO',
+      blurb: 'A Telefacts crew that followed me around planted the seed. Making TV through my third degree grew it. A season at Woestijnvis confirmed it.' },
+    { id: 'journalism', num: '03', nav: 'Journalism',    full: 'LevJournalism',                accent: 'teal',
       kicker: 'WRITING · CRITICISM · REPORTAGE',
       blurb: 'Long-form, criticism and interviews. Major pieces live on Readymag — read them there in full.' },
-    { id: 'comms',      num: '03', nav: 'Comms',         full: 'LevCommunication & Marketing', accent: 'burgundy',
+    { id: 'comms',      num: '04', nav: 'Comms',         full: 'LevCommunication & Marketing', accent: 'burgundy',
       kicker: 'COMMS · CONTENT · CAMPAIGNS',
       blurb: 'Communication and content-marketing work — radio, podcast, campaigns, branded storytelling and the strategy underneath it.' },
-    { id: 'film',       num: '04', nav: 'Film',          full: 'LevFilm & Video',              accent: 'red',
+    { id: 'film',       num: '05', nav: 'Film',          full: 'LevFilm & Video',              accent: 'red',
       kicker: 'FILM · VIDEO · MOVING IMAGE',
       blurb: 'Documentary, fiction and vlog. The moving-image catalogue — full reels live on YouTube.' },
-    { id: 'freelance',  num: '05', nav: 'Freelance',     full: 'LevFreelance & Stories',       accent: 'gold',
+    { id: 'freelance',  num: '06', nav: 'Freelance',     full: 'LevFreelance & Stories',       accent: 'gold',
       kicker: 'MUSIC JOURNALISM · DANSENDE BEREN',
       blurb: 'My freelance home base: live reviews and music journalism for Dansende Beren — plus the festival vlogs and branding work in the margins.' },
-    { id: 'abroad',     num: '06', nav: 'Abroad',        full: 'LevAbroad',                    accent: 'teal',
+    { id: 'abroad',     num: '07', nav: 'Abroad',        full: 'LevAbroad',                    accent: 'teal',
       kicker: 'ERASMUS · ON THE ROAD',
       blurb: 'Made while studying abroad and widening my horizons — three months of cameras, notebooks and trains.' },
   ],
 
   // === SECTION CONTENT ===
-  // Film — a hero highlight + themed groups. Each video is an inline player
-  // (play button + sound).
+  // Film — restructured: a hero highlight + themed groups. Each video is an
+  // inline player (play button + sound). id:null renders a "paste link" slot.
   filmPage: {
     highlight: {
       id: 'heU7c9wdqqw',
@@ -74,22 +77,15 @@ export const LEV_DATA = {
       {
         id: 'fiction', theme: 'Fiction Netflix project · Pilot for Korean webtoon adaptation Gourmet Hound', accent: 'burgundy', num: '01',
         kicker: 'SERIES PILOT · TRAILER',
-        blurb: 'Trailer for our series pilot — a Netflix show pilot, made with the team.',
+        blurb: 'Trailer for our series pilot: a student project that imagines the Korean webtoon Gourmet Hound as a Netflix show, made with the team.',
         poster: '/assets/gourmet-hound-poster.png',
+        posterWeb: '/assets/gourmet-hound-poster-web.jpg',
         videos: [
           { id: 'lSGSH-ohgys', title: 'Gourmet Hound — Pilot Trailer', kind: 'Pilot · Trailer', year: '2026' },
         ],
       },
       {
-        id: 'gameshow', theme: 'Live · Gameshow', accent: 'red', num: '02',
-        kicker: 'LIVE BROADCAST · ENTERTAINMENT',
-        blurb: 'Our gameshow, streamed live — produced and run with the team.',
-        videos: [
-          { id: 'LmBpLvfCDZY', title: 'Gameshow — Live Stream', kind: 'Live · Gameshow', year: '' },
-        ],
-      },
-      {
-        id: 'journalism', theme: 'Journalism', accent: 'teal', num: '03',
+        id: 'journalism', theme: 'Journalism', accent: 'teal', num: '02',
         kicker: 'REPORTAGE · NEWS · INTERVIEWS',
         blurb: 'News items, reportage and interviews — on camera and in the edit.',
         videos: [
@@ -98,16 +94,7 @@ export const LEV_DATA = {
         ],
       },
       {
-        id: 'erasmus', theme: 'Erasmus · Canada', accent: 'gold', num: '04',
-        kicker: 'ON EXCHANGE · IN THE NEWSROOM',
-        blurb: 'Made on exchange in Canada — anchoring the news and interviewing the people behind it.',
-        videos: [
-          { id: 'DfXBhMKRw4k', title: 'News Anchor', kind: 'TV anchor · Full broadcast', year: '2023' },
-          { id: 'NrEw8zIz4f4', title: 'Andria Case — Anchor Interview', kind: 'Interview', year: '2023' },
-        ],
-      },
-      {
-        id: 'commercial', theme: 'Commercial', accent: 'rust', num: '05',
+        id: 'commercial', theme: 'Commercial', accent: 'rust', num: '03',
         kicker: 'PROMO · BRANDED · ON COMMISSION',
         blurb: 'Commissioned promo work — branded video for a local organic business.',
         videos: [
@@ -116,6 +103,58 @@ export const LEV_DATA = {
       },
     ],
   },
+
+  // TV — bespoke page (BPageTV). Woestijnvis leads; the TV work made before it follows.
+  tvPage: {
+    lead: {
+      title: 'Woestijnvis',
+      kind: 'Internship · Online, editorial & production',
+      period: 'Sep – Dec 2026',
+      photo: '/assets/woestijnvis-crew.jpg',
+      photoTag: 'WITH THE CREW · 2026',
+      desc: 'One internship, two shows and two very different jobs. Some days I was online and in the writers’ room for De Ideale Wereld, on others I was on the studio floor for De Slimste Mens ter Wereld.',
+    },
+    shows: [
+      { title: 'De Ideale Wereld', role: 'Online, socials & editorial', accent: 'red',
+        desc: 'The first intern to work mainly on the show’s online side, next to a one-person online team.',
+        points: [
+          'Wrote titles and social copy for the show’s clips',
+          'Pitched in the morning brainstorms, several times a week',
+          'One of those pitches became a sketch in the broadcast',
+          'Stepped in as an extra in sketches',
+        ] },
+      { title: 'De Slimste Mens ter Wereld', role: 'Production', accent: 'teal',
+        desc: 'Two days a week on the recordings.',
+        points: [
+          'Supported the producer',
+          'Organised the audience and visitors, and seated them in the studio',
+          'Took care of the dressing rooms and backstage facilities',
+          'Ran the autocue during recordings',
+          'Solved problems before they became problems, from double bookings to cancellations',
+          'Got a taste of assistant directing, next to the director in the production truck',
+        ] },
+    ],
+    postsIntro: 'What the internship looked like from my side of the camera.',
+    reel: { url: 'https://www.instagram.com/reel/De175npswBy/', title: 'Instagram takeover', date: 'October 2026',
+      desc: 'A week-long takeover about the internship, one video a day.' },
+    tiktoks: [
+      { id: '7706234382884834593', label: 'TikTok · 9 Nov 2026' },
+      { id: '7707040466763533601', label: 'TikTok · 11 Nov 2026' },
+    ],
+    // Made before Woestijnvis (moved here from Film).
+    groups: [
+      { theme: 'Live gameshow', accent: 'red', num: '03', kicker: 'LIVE BROADCAST · ENTERTAINMENT',
+        blurb: 'Our gameshow, streamed live — produced and run with the team.',
+        videos: [ { id: 'LmBpLvfCDZY', title: 'Gameshow — Live Stream', kind: 'Live · Gameshow', year: '' } ] },
+      { theme: 'In the newsroom · Toronto', accent: 'gold', num: '04', kicker: 'ERASMUS · CANADA',
+        blurb: 'Made on exchange in Canada — anchoring the news and interviewing the people behind it.',
+        videos: [
+          { id: 'DfXBhMKRw4k', title: 'News Anchor', kind: 'TV anchor · Full broadcast', year: '2023' },
+          { id: 'NrEw8zIz4f4', title: 'Andria Case — Anchor Interview', kind: 'Interview', year: '2023' },
+        ] },
+    ],
+  },
+
 
   // Music
   spotifyArtist: '65ljpCqOVR48eMuuZNI4QW',
@@ -126,11 +165,11 @@ export const LEV_DATA = {
     tiktok:     'https://www.tiktok.com/@lev.wav',
     instagram:  'https://www.instagram.com/lev.wav/',
   },
-  latestSpotifyTrack: '660r8vkIOaYtaveAG12sk2',
+  latestSpotifyTrack: '5Q0Qw6T6j2IKdiqVoTfOjG', // Affection
+  favoriteSpotifyTrack: { id: '660r8vkIOaYtaveAG12sk2', title: 'Onvermijdelijk', label: "Erik Van Looy's favorite" },
   soundcloudHighlight: 'https://soundcloud.com/user-353159874/hug-me-till-i-smell-like-you-1',
   musicPhoto: '/assets/lev-studio.jpg',
-  musicYouTube: 'UF4REOKLReI',
-  // Editable intro copy for the music page.
+  // Editable intro copy for the music page (Lev will rewrite).
   musicIntro: "The artist project — bedroom-pop with a noir edge, and the place where the story I'm telling is finally my own. New music out now, with more in the studio.",
 
   // Journalism — two flagship Readymag projects + video reportage.
@@ -188,8 +227,10 @@ export const LEV_DATA = {
       pdf: '/assets/portfolio-levi.pdf',
     },
   },
-
   // Freelance & Stories — bespoke page (BPageFreelance).
+  // Base is Lev's music journalism for Dansende Beren: a flagship live review,
+  // a link to his full author archive, festival/concert TikTok vlogs, and a
+  // branding experiment shown as a flip-through slider.
   freelancePage: {
     outlet: 'Dansende Beren',
     authorUrl: 'https://www.dansendeberen.be/author/levi-vandenheede/',
@@ -218,8 +259,6 @@ export const LEV_DATA = {
       pages: 14,
     },
   },
-
-  // Abroad — bespoke page (BPageAbroad).
   abroad: [
     { title: 'Erasmus, Toronto Canada',   kind: 'Travel · Photo', year: '2023', desc: 'Four months. An Iphone and an insane amount of memories. A field journal of a city in motion.', image: null },
     { title: 'Aragon',      kind: 'Journalism · Snaps',  year: '2023', desc: 'Snaps from the journalism project in Aragon — reporting on the road, camera always rolling.', video: '/assets/abroad-aragon-snaps.mp4', image: null },
@@ -243,9 +282,12 @@ export const LEV_DATA = {
     paras: [
       "I trained in journalism, but I never managed to sit still inside one discipline. Reportage led to radio, radio led to film, film led to communications and content work — and underneath all of it was the same itch: find the best way to tell this particular story.",
       "Studying abroad widened the lens. Three months with a camera and a notebook taught me more about pacing and patience than any classroom did, and a lot of the work here was made on that road.",
+      "Television is where those threads meet. A VTM crew followed me for a Telefacts documentary in 2020, and that planted the seed. Making TV during my third degree, International Media & Entertainment Business, and then an internship at Woestijnvis confirmed it.",
       "Then there's the music, released under the name Lev. — the project where, for once, the story I'm telling is my own. It's bedroom-pop with a noir edge, and it's the most honest thing on this site.",
     ],
     credits: [
+      ['Woestijnvis · internship', 'SEP–DEC 2026'],
+      ['International Media & Entertainment Business · Bachelor, Thomas More', 'UNTIL JAN 2027'],
       ['Journalism · Bachelor - Magna Cum Laude', '2021–24'],
       ['Erasmus · abroad',      'AUG-SEPT 2023'],
       ['VTM Telefacts · documentary',  '2020'],
@@ -254,4 +296,4 @@ export const LEV_DATA = {
       ['Freelance · ongoing',   '2022–CURRENT'],
     ],
   },
-}
+};
