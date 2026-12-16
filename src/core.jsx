@@ -91,6 +91,9 @@ export const B_CSS = `
   .b-sign,.b-corner{display:none!important}
   .b-main{padding:36px 32px 48px!important}
   .b-index{grid-template-columns:1fr 1fr!important}
+  .b-docu-band{grid-template-columns:minmax(0,1fr)!important}
+  .b-docu-video{aspect-ratio:2/1}
+  .b-docu-video>:first-child{min-height:0!important}
   .b-next{display:flex}
   .b-root [style*="font-size: 8px"],.b-root [style*="font-size: 8.5px"],.b-root [style*="font-size: 9px"]{font-size:11px!important}
   .b-root [style*="font-size: 10px"]{font-size:12px!important}
@@ -214,7 +217,9 @@ export function BTrimmedVideo({ src, trimStart = 1, trimEnd = 1, aspect = '2 / 1
 
 }
 
-export function BTeaserVideo({ src, startAt = 9, trimEnd = 1, tag, aspect = '2 / 1' }) {
+// cropBottom: share of the frame kept out of view at the bottom (the teaser's
+// screen-recorded cursor and the 'Bekijk meer reportages via VTM GO' overlay).
+export function BTeaserVideo({ src, startAt = 9, trimEnd = 1, tag, cropBottom = 0.14 }) {
   const ref = React.useRef(null);
   const [playing, setPlaying] = React.useState(false);
   React.useEffect(() => {
@@ -246,11 +251,10 @@ export function BTeaserVideo({ src, startAt = 9, trimEnd = 1, tag, aspect = '2 /
   };
   return (
     <div onClick={toggle} style={{ position: 'relative', width: '100%', height: '100%', minHeight: 260, overflow: 'hidden', background: '#000', cursor: 'pointer' }}>
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center' }}>
-        <div style={{ position: 'relative', width: '100%', aspectRatio: aspect, overflow: 'hidden' }}>
-          <video ref={ref} src={src} playsInline preload="metadata" style={{ position: 'absolute', top: 0, left: 0, width: '100%', display: 'block' }} />
-        </div>
-      </div>
+      {/* Fill the cell edge to edge (no letterbox at any width): the video covers a
+          box taller than the cell, anchored to the top, so its bottom falls outside. */}
+      <video ref={ref} src={src} playsInline preload="metadata"
+        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: `calc(100% / ${1 - cropBottom})`, objectFit: 'cover', objectPosition: '50% 0%', display: 'block' }} />
       {tag &&
       <div style={{ position: 'absolute', top: 14, left: 14, ...bStyles.mono, fontSize: 9, color: B_COL.gold, letterSpacing: '0.16em', textShadow: '0 1px 6px rgba(0,0,0,0.6)', pointerEvents: 'none' }}>{tag}</div>
       }
@@ -471,9 +475,9 @@ export function BPageHome({ setPage }) {
 
       {/* Documentary feature band */}
       <div style={{ borderTop: `1px solid ${B_COL.ink}`, background: B_COL.ink, color: B_COL.cream }}>
-        <div className="b-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1.25fr', minHeight: 300 }}>
+        <div className="b-stack b-docu-band" style={{ display: 'grid', gridTemplateColumns: '1fr 1.25fr', minHeight: 300 }}>
           <div className="b-docu-video" style={{ position: 'relative', borderRight: `1px solid ${B_COL.cream}22`, overflow: 'hidden', background: '#000' }}>
-            <BTeaserVideo src="/assets/teaser.mp4" startAt={9} trimEnd={1} aspect="2 / 1" tag="OFFICIAL TEASER · VTM" />
+            <BTeaserVideo src="/assets/teaser.mp4" startAt={9} trimEnd={1} tag="OFFICIAL TEASER · VTM" />
             <div style={{ position: 'absolute', bottom: 14, left: 14, right: 14, display: 'flex', justifyContent: 'space-between', ...bStyles.mono, fontSize: 8, color: B_COL.cream, opacity: 0.7, letterSpacing: '0.12em', pointerEvents: 'none' }}>
               <span>TELEFACTS NU</span><span>RODE NEUZEN DAG · 2020</span>
             </div>

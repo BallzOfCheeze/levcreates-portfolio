@@ -158,7 +158,7 @@ function BPageAbroad() {
           {/* LEFT — photo */}
           <a href="/assets/abroad-aragon-river.jpg" target="_blank" rel="noreferrer" style={{ position: 'relative', display: 'block', aspectRatio: '9/16', overflow: 'hidden', border: `1px solid ${B_COL.ink}`, lineHeight: 0 }}>
             <img src="/assets/abroad-aragon-river.jpg" alt="Across the border — Aragon" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            <div style={{ position: 'absolute', top: 10, left: 10, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: 'rgba(26,17,16,0.72)', padding: '4px 8px', letterSpacing: '0.14em' }}>ACROSS THE BORDER</div>
+            <div style={{ position: 'absolute', top: 10, left: 10, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: 'rgba(26,17,16,0.72)', padding: '4px 8px', lineHeight: 1.4, whiteSpace: 'nowrap', letterSpacing: '0.14em' }}>ACROSS THE BORDER</div>
           </a>
           {/* CENTER — text */}
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, padding: '4px 0', alignSelf: 'stretch' }}>
@@ -788,7 +788,7 @@ function BPortfolioSlider({ src, total = 0, accent, label = 'PORTEFOLIO · INSPI
           {!loaded && !err &&
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', ...bStyles.mono, fontSize: 10, color: B_COL.gold }}>LOADING…</div>
           }
-          <div style={{ position: 'absolute', top: 10, left: 10, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: 'rgba(26,17,16,0.72)', padding: '4px 8px', letterSpacing: '0.14em' }}>{label}</div>
+          <div className="b-hide-s" style={{ position: 'absolute', top: 10, left: 10, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: 'rgba(26,17,16,0.72)', padding: '4px 8px', letterSpacing: '0.14em' }}>{label}</div>
         </div>
         {navBtn('›', () => go(1), numPages ? page >= numPages : true)}
       </div>
@@ -1075,7 +1075,7 @@ function BCvThumb({ src, accent = 'teal' }) {
       {!loaded && !err &&
       <div style={{ position: 'absolute', inset: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', ...bStyles.mono, fontSize: 10, color: ac, background: '#fff' }}>LOADING CV…</div>
       }
-      <div style={{ position: 'absolute', top: 12, left: 12, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: ac, padding: '4px 8px', lineHeight: 1.4, letterSpacing: '0.14em' }}>CV · PAGE 1</div>
+      <div className="b-hide-s" style={{ position: 'absolute', bottom: 12, left: 12, ...bStyles.mono, fontSize: 8, color: B_COL.cream, background: ac, padding: '4px 8px', lineHeight: 1.4, letterSpacing: '0.14em' }}>CV · PAGE 1</div>
     </div>);
 }
 
@@ -1095,8 +1095,35 @@ function BPageAbout() {
             )}
           </div>
 
+          {/* CV — under the bio, full left-column width */}
+          <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, margin: '36px 0 8px' }}>CURRICULUM VITAE</div>
+          <BCvThumb src="/assets/levi-cv.pdf" accent="teal" />
+          <a href="/assets/levi-cv.pdf" download="Levi Vandenheede — CV.pdf"
+            style={{ marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: B_COL.burgundy, color: B_COL.cream, padding: '15px 22px', textDecoration: 'none' }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.ink; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = B_COL.burgundy; }}>
+            <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 22 }}>Download my CV</span>
+            <span style={{ ...bStyles.mono, fontSize: 10, color: B_COL.gold, display: 'inline-flex', alignItems: 'center', gap: 8 }}>PDF · EN <span style={{ fontSize: 15 }}>↓</span></span>
+          </a>
+          <a href="/assets/levi-cv-nl.pdf" download="Levi Vandenheede — cv (NL).pdf"
+            style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: 'transparent', color: B_COL.burgundy, border: `1px solid ${B_COL.burgundy}`, padding: '14px 21px', textDecoration: 'none' }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.burgundy; e.currentTarget.style.color = B_COL.cream; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = B_COL.burgundy; }}>
+            <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 22 }}>Nederlandse versie</span>
+            <span style={{ ...bStyles.mono, fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 8 }}>PDF · NL <span style={{ fontSize: 15 }}>↓</span></span>
+          </a>
+        </div>
+        <div>
+          <BPhoto src="/assets/lev-sunset.jpg" ratio="4/5" accent="teal" label="LAKESHORE · SUNSET" style={{ marginBottom: 20 }} />
+          <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, marginBottom: 6 }}>SELECTED CREDITS</div>
+          {a.credits.map(([k, v], i) =>
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '12px 0', borderBottom: `1px solid ${B_COL.rule}`, fontSize: 13 }}>
+              <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 18 }}>{k}</span>
+              <span style={{ ...bStyles.mono, fontSize: 10, color: B_COL.mute, whiteSpace: 'nowrap', flex: 'none' }}>{v}</span>
+            </div>
+          )}
           {/* ── CONTACT ── */}
-          <div style={{ marginTop: 48, paddingTop: 32, borderTop: `1px solid ${B_COL.ink}` }}>
+          <div style={{ marginTop: 40, paddingTop: 32, borderTop: `1px solid ${B_COL.ink}` }}>
             <h3 style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 40, lineHeight: 1, margin: 0 }}>Contact</h3>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: '14px 0 22px', maxWidth: 460, textWrap: 'pretty' }}>
               For commissions, collaborations, interviews, or to drop something in the postbox — write any time.
@@ -1116,32 +1143,6 @@ function BPageAbout() {
               </a>
             )}
           </div>
-        </div>
-        <div>
-          <BPhoto src="/assets/lev-sunset.jpg" ratio="4/5" accent="teal" label="LAKESHORE · SUNSET" style={{ marginBottom: 20 }} />
-          <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, marginBottom: 6 }}>SELECTED CREDITS</div>
-          {a.credits.map(([k, v], i) =>
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, padding: '12px 0', borderBottom: `1px solid ${B_COL.rule}`, fontSize: 13 }}>
-              <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 18 }}>{k}</span>
-              <span style={{ ...bStyles.mono, fontSize: 10, color: B_COL.mute, whiteSpace: 'nowrap', flex: 'none' }}>{v}</span>
-            </div>
-          )}
-          <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.mute, margin: '20px 0 8px' }}>CURRICULUM VITAE</div>
-          <BCvThumb src="/assets/levi-cv.pdf" accent="teal" />
-          <a href="/assets/levi-cv.pdf" download="Levi Vandenheede — CV.pdf"
-            style={{ marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: B_COL.burgundy, color: B_COL.cream, padding: '15px 22px', textDecoration: 'none' }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.ink; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = B_COL.burgundy; }}>
-            <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 22 }}>Download my CV</span>
-            <span style={{ ...bStyles.mono, fontSize: 10, color: B_COL.gold, display: 'inline-flex', alignItems: 'center', gap: 8 }}>PDF · EN <span style={{ fontSize: 15 }}>↓</span></span>
-          </a>
-          <a href="/assets/levi-cv-nl.pdf" download="Levi Vandenheede — cv (NL).pdf"
-            style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, background: 'transparent', color: B_COL.burgundy, border: `1px solid ${B_COL.burgundy}`, padding: '14px 21px', textDecoration: 'none' }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.burgundy; e.currentTarget.style.color = B_COL.cream; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = B_COL.burgundy; }}>
-            <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 22 }}>Nederlandse versie</span>
-            <span style={{ ...bStyles.mono, fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 8 }}>PDF · NL <span style={{ fontSize: 15 }}>↓</span></span>
-          </a>
         </div>
       </div>
 
