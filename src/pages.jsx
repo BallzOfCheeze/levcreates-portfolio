@@ -410,6 +410,32 @@ function BPageFilm() {
 }
 
 // ---- TV page: Woestijnvis leads, then the posts, then the TV work before it ----
+// Instagram reel as a cover card (same treatment as BTikTok); opens the reel on
+// Instagram — its inline embed needs Instagram's script and often a login wall.
+function BReelCard({ reel }) {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <a href={reel.url} target="_blank" rel="noreferrer"
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      style={{ position: 'relative', display: 'block', width: '100%', aspectRatio: '9/16', overflow: 'hidden', border: `1px solid ${B_COL.ink}`, color: B_COL.cream, textDecoration: 'none',
+        background: `repeating-linear-gradient(45deg, ${B_COL.ink}, ${B_COL.ink} 12px, #221512 12px, #221512 24px)` }}>
+      {reel.cover &&
+      <img src={reel.cover} alt={reel.title} loading="lazy"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: hover ? 'none' : imgFilter(), transition: 'filter .4s, transform .6s', transform: hover ? 'scale(1.03)' : 'scale(1)' }} />}
+      <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(to bottom, rgba(26,17,16,${hover ? 0.05 : 0.18}) 0%, rgba(26,17,16,${hover ? 0.1 : 0.25}) 45%, rgba(26,17,16,0.92) 100%)`, transition: 'background .3s' }} />
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+        <div style={{ width: 60, height: 60, borderRadius: '50%', background: B_COL.teal, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 36px rgba(0,0,0,0.45)', transform: hover ? 'scale(1.07)' : 'scale(1)', transition: 'transform .25s' }}>
+          <div style={{ width: 0, height: 0, borderTop: '11px solid transparent', borderBottom: '11px solid transparent', borderLeft: `17px solid ${B_COL.cream}`, marginLeft: 5 }} />
+        </div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 20 }}>
+        <div style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 30, lineHeight: 1.02, textShadow: '0 1px 8px rgba(0,0,0,0.5)' }}>{reel.title}</div>
+        <div style={{ fontSize: 13, lineHeight: 1.5, margin: '8px 0 14px', opacity: 0.92 }}>{reel.desc}</div>
+        <span style={{ ...bStyles.mono, fontSize: 10, display: 'inline-block', background: B_COL.cream, color: B_COL.ink, padding: '9px 12px' }}>Watch the reel ↗</span>
+      </div>
+    </a>);
+}
+
 function BPageTV() {
   const s = sec('tv');
   const tv = LEV_DATA.tvPage;
@@ -466,16 +492,7 @@ function BPageTV() {
             <div style={{ ...bStyles.mono, fontSize: 9, color: B_COL.teal, marginBottom: 8, letterSpacing: '0.14em', display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ width: 14, height: 1, background: B_COL.teal }} />Reel · {tv.reel.date}
             </div>
-            <a href={tv.reel.url} target="_blank" rel="noreferrer"
-              style={{ aspectRatio: '9/16', boxSizing: 'border-box', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 22, background: B_COL.burgundy, color: B_COL.cream, border: `1px solid ${B_COL.ink}`, textDecoration: 'none', transition: 'background .25s' }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = B_COL.ink; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = B_COL.burgundy; }}>
-              <span style={{ ...bStyles.display, fontStyle: 'italic', fontSize: 36, lineHeight: 1.02 }}>{tv.reel.title}</span>
-              <span>
-                <span style={{ display: 'block', fontSize: 13.5, lineHeight: 1.55, marginBottom: 18 }}>{tv.reel.desc}</span>
-                <span style={{ ...bStyles.mono, fontSize: 10, display: 'inline-block', background: B_COL.cream, color: B_COL.ink, padding: '10px 12px' }}>Watch the reel ↗</span>
-              </span>
-            </a>
+            <BReelCard reel={tv.reel} />
           </div>
           {tv.tiktoks.map((t) =>
           <div key={t.id}>
@@ -897,15 +914,20 @@ function BTikTok({ id, label, accent }) {
   const ac = accent || B_COL.gold;
   const [active, setActive] = React.useState(false);
   const [hover, setHover] = React.useState(false);
-  const [thumb, setThumb] = React.useState(null);
-  React.useEffect(() => {
-    let cancelled = false;
+  // Covers are self-hosted (TikTok's oEmbed stopped returning thumbnail_url):
+  // /assets/tiktok/<id>.jpg. For a TikTok without a stored cover, still try oEmbed.
+  const local = `/assets/tiktok/${id}.jpg`;
+  const [thumb, setThumb] = React.useState(local);
+  const cancelled = React.useRef(false);
+  React.useEffect(() => { cancelled.current = false; setThumb(local); return () => { cancelled.current = true; }; }, [id]);
+  const onThumbError = (e) => {
+    if (thumb !== local) { e.currentTarget.style.display = 'none'; return; }
+    setThumb(null);
     fetch(`https://www.tiktok.com/oembed?url=https://www.tiktok.com/@lev.wav/video/${id}`)
       .then((r) => r.json())
-      .then((d) => { if (!cancelled && d && d.thumbnail_url) setThumb(d.thumbnail_url); })
+      .then((d) => { if (!cancelled.current && d && d.thumbnail_url) setThumb(d.thumbnail_url); })
       .catch(() => {});
-    return () => { cancelled = true; };
-  }, [id]);
+  };
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <div style={{ ...bStyles.mono, fontSize: 9, color: ac, marginBottom: 8, letterSpacing: '0.14em', display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -925,8 +947,8 @@ function BTikTok({ id, label, accent }) {
         ) : (
           <>
             {thumb &&
-            <img src={thumb} alt={label}
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            <img src={thumb} alt={label} loading="lazy"
+              onError={onThumbError}
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: hover ? 'none' : imgFilter(), transition: 'filter .4s, transform .6s', transform: hover ? 'scale(1.03)' : 'scale(1)' }} />}
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, background: hover ? 'rgba(26,17,16,0.22)' : 'rgba(26,17,16,0.4)', transition: 'background .3s' }}>
               <div style={{ width: 60, height: 60, borderRadius: '50%', background: ac, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 36px rgba(0,0,0,0.45)', transform: hover ? 'scale(1.07)' : 'scale(1)', transition: 'transform .25s' }}>

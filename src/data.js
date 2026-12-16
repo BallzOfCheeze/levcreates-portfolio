@@ -135,7 +135,9 @@ export const LEV_DATA = {
         ] },
     ],
     postsIntro: 'What the internship looked like from my side of the camera.',
+    // cover: self-hosted still (Instagram's og:image URLs are signed and expire)
     reel: { url: 'https://www.instagram.com/reel/De175npswBy/', title: 'Instagram takeover', date: 'October 2026',
+      cover: '/assets/instagram/De175npswBy.jpg',
       desc: 'A week-long takeover about the internship, one video a day.' },
     tiktoks: [
       { id: '7706234382884834593', label: 'TikTok · 9 Nov 2026' },
